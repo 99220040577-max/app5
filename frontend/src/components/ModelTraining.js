@@ -260,15 +260,28 @@ export const ModelTraining = ({ datasetId }) => {
           {/* Predictions Scatter Plot */}
           <Card className="p-6 bg-white">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Actual vs Predicted</h3>
-            <ResponsiveContainer width="100%" height={400}>
-              <ScatterChart>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="actual" name="Actual" label={{ value: 'Actual', position: 'bottom' }} />
-                <YAxis dataKey="predicted" name="Predicted" label={{ value: 'Predicted', angle: -90, position: 'left' }} />
-                <Tooltip cursor={{ strokeDasharray: '3 3' }} />
-                <Scatter name="Predictions" data={predictionData} fill="#3b82f6" />
-              </ScatterChart>
-            </ResponsiveContainer>
+            <div style={{ width: '100%', height: 400 }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <ScatterChart margin={{ top: 20, right: 30, bottom: 20, left: 20 }}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis 
+                    dataKey="actual" 
+                    name="Actual" 
+                    label={{ value: 'Actual Values', position: 'insideBottom', offset: -10 }} 
+                    type="number"
+                  />
+                  <YAxis 
+                    dataKey="predicted" 
+                    name="Predicted" 
+                    label={{ value: 'Predicted Values', angle: -90, position: 'insideLeft' }}
+                    type="number"
+                  />
+                  <Tooltip cursor={{ strokeDasharray: '3 3' }} />
+                  <Legend />
+                  <Scatter name="Predictions" data={predictionData} fill="#3b82f6" />
+                </ScatterChart>
+              </ResponsiveContainer>
+            </div>
           </Card>
 
           {/* Feature Importance */}
