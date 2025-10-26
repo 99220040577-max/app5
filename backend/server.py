@@ -233,20 +233,20 @@ async def get_correlation(dataset_id: str):
 @api_router.post("/dataset/{dataset_id}/histograms")
 async def get_histograms(dataset_id: str, columns: List[str]):
     """Get histogram data for specified columns"""
-    if dataset_id not in datasets_store:
-        raise HTTPException(status_code=404, detail="Dataset not found")
+    df = await get_dataset_from_store(dataset_id)
+    if df is None:
+        raise HTTPException(status_code=410, detail="Dataset not found. Please re-upload.")
     
-    df = datasets_store[dataset_id]["dataframe"]
     histograms = DataProcessor.get_histogram_data(df, columns)
     return histograms
 
 @api_router.get("/dataset/{dataset_id}/variable/{variable}")
 async def analyze_variable(dataset_id: str, variable: str):
     """Comprehensive analysis of a single variable"""
-    if dataset_id not in datasets_store:
-        raise HTTPException(status_code=404, detail="Dataset not found")
+    df = await get_dataset_from_store(dataset_id)
+    if df is None:
+        raise HTTPException(status_code=410, detail="Dataset not found. Please re-upload.")
     
-    df = datasets_store[dataset_id]["dataframe"]
     analysis = DataProcessor.analyze_variable(df, variable)
     return analysis
 
