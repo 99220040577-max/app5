@@ -187,45 +187,46 @@ async def upload_dataset(file: UploadFile = File(...)):
 @api_router.get("/dataset/{dataset_id}/overview")
 async def get_dataset_overview(dataset_id: str):
     """Get comprehensive overview of dataset"""
-    if dataset_id not in datasets_store:
-        # Try to load from database if not in memory
-        db_dataset = await db.datasets.find_one({"dataset_id": dataset_id})
-        if not db_dataset:
-            raise HTTPException(status_code=404, detail="Dataset not found")
-        # If found in DB but not in memory, inform user to re-upload
-        raise HTTPException(status_code=410, detail="Dataset expired. Please re-upload your file.")
+    df = await get_dataset_from_store(dataset_id)
+    if df is None:
+        raise HTTPException(
+            status_code=410,
+            detail="Dataset not found in active memory. Please re-upload your file to continue analysis."
+        )
     
-    df = datasets_store[dataset_id]["dataframe"]
     overview = DataProcessor.get_data_overview(df)
     return overview
 
 @api_router.get("/dataset/{dataset_id}/statistics")
 async def get_statistics(dataset_id: str):
     """Get statistical summary of dataset"""
-    if dataset_id not in datasets_store:
-        raise HTTPException(status_code=404, detail="Dataset not found")
+    df = await get_dataset_from_store(dataset_id)
+    if df is None:
+        raise HTTPException(
+            status_code=410,
+            detail="Dataset not found in active memory. Please re-upload your file."
+        )
     
-    df = datasets_store[dataset_id]["dataframe"]
     stats = DataProcessor.get_statistics(df)
     return stats
 
 @api_router.get("/dataset/{dataset_id}/missing-heatmap")
 async def get_missing_heatmap(dataset_id: str):
     """Get missing values heatmap data"""
-    if dataset_id not in datasets_store:
-        raise HTTPException(status_code=404, detail="Dataset not found")
+    df = await get_dataset_from_store(dataset_id)
+    if df is None:
+        raise HTTPException(status_code=410, detail="Dataset not found. Please re-upload.")
     
-    df = datasets_store[dataset_id]["dataframe"]
     heatmap_data = DataProcessor.get_missing_values_heatmap_data(df)
     return heatmap_data
 
 @api_router.get("/dataset/{dataset_id}/correlation")
 async def get_correlation(dataset_id: str):
     """Get correlation matrix"""
-    if dataset_id not in datasets_store:
-        raise HTTPException(status_code=404, detail="Dataset not found")
+    df = await get_dataset_from_store(dataset_id)
+    if df is None:
+        raise HTTPException(status_code=410, detail="Dataset not found. Please re-upload.")
     
-    df = datasets_store[dataset_id]["dataframe"]
     correlation = DataProcessor.get_correlation_matrix(df)
     return correlation
 
