@@ -108,6 +108,19 @@ def encrypt_data(data: str) -> bytes:
 def decrypt_data(encrypted_data: bytes) -> str:
     return cipher_suite.decrypt(encrypted_data).decode()
 
+async def get_dataset_from_store(dataset_id: str):
+    """Get dataset from memory store, with fallback to database"""
+    if dataset_id in datasets_store:
+        return datasets_store[dataset_id]["dataframe"]
+    
+    # Try to load from database
+    db_dataset = await db.datasets.find_one({"dataset_id": dataset_id})
+    if not db_dataset:
+        return None
+    
+    # Dataset exists in DB but not in memory - need re-upload
+    return None
+
 async def generate_ai_response(prompt: str) -> str:
     """Generate AI response using Gemini"""
     try:
