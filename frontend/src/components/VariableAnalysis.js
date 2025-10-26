@@ -248,15 +248,25 @@ export const VariableAnalysis = ({ datasetId }) => {
           {distributionData.length > 0 && (
             <Card className="p-6 bg-white">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Value Distribution</h3>
-              <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={distributionData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="index" />
-                  <YAxis />
-                  <Tooltip />
-                  <Line type="monotone" dataKey="value" stroke="#3b82f6" strokeWidth={2} dot={false} />
-                </LineChart>
-              </ResponsiveContainer>
+              <div style={{ width: '100%', height: 300 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={distributionData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="index" label={{ value: 'Data Points', position: 'insideBottom', offset: -5 }} />
+                    <YAxis label={{ value: 'Value', angle: -90, position: 'insideLeft' }} />
+                    <Tooltip />
+                    <Legend />
+                    <Line 
+                      type="monotone" 
+                      dataKey="value" 
+                      stroke="#3b82f6" 
+                      strokeWidth={2} 
+                      dot={false}
+                      name="Variable Value" 
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
             </Card>
           )}
 
