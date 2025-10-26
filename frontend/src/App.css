@@ -26,3 +26,17 @@ html {
 * {
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
+
+/* Ensure Recharts renders properly */
+.recharts-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.recharts-surface {
+  overflow: visible;
+}
+
+.recharts-legend-wrapper {
+  position: relative !important;
+}
