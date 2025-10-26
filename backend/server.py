@@ -175,7 +175,12 @@ async def upload_dataset(file: UploadFile = File(...)):
 async def get_dataset_overview(dataset_id: str):
     """Get comprehensive overview of dataset"""
     if dataset_id not in datasets_store:
-        raise HTTPException(status_code=404, detail="Dataset not found")
+        # Try to load from database if not in memory
+        db_dataset = await db.datasets.find_one({"dataset_id": dataset_id})
+        if not db_dataset:
+            raise HTTPException(status_code=404, detail="Dataset not found")
+        # If found in DB but not in memory, inform user to re-upload
+        raise HTTPException(status_code=410, detail="Dataset expired. Please re-upload your file.")
     
     df = datasets_store[dataset_id]["dataframe"]
     overview = DataProcessor.get_data_overview(df)
