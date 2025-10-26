@@ -315,17 +315,25 @@ export const ModelTraining = ({ datasetId }) => {
       {comparisonData.length > 0 && (
         <Card className="p-6 bg-white">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Model Comparison</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={comparisonData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="model" angle={-45} textAnchor="end" height={100} />
-              <YAxis />
-              <Tooltip />
-              <Legend />
-              <Bar dataKey="rmse" fill="#ef4444" name="RMSE" />
-              <Bar dataKey="r2" fill="#3b82f6" name="R² Score" />
-            </BarChart>
-          </ResponsiveContainer>
+          <div style={{ width: '100%', height: 300 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={comparisonData} margin={{ top: 5, right: 30, left: 20, bottom: 80 }}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis 
+                  dataKey="model" 
+                  angle={-45} 
+                  textAnchor="end" 
+                  height={100}
+                  interval={0}
+                />
+                <YAxis />
+                <Tooltip />
+                <Legend />
+                <Bar dataKey="rmse" fill="#ef4444" name="RMSE" />
+                <Bar dataKey="r2" fill="#3b82f6" name="R² Score" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </Card>
       )}
     </div>
