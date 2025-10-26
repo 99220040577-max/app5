@@ -253,10 +253,9 @@ async def analyze_variable(dataset_id: str, variable: str):
 @api_router.post("/dataset/preprocess")
 async def preprocess_dataset(options: PreprocessingOptions):
     """Apply preprocessing to dataset"""
-    if options.dataset_id not in datasets_store:
-        raise HTTPException(status_code=404, detail="Dataset not found")
-    
-    df = datasets_store[options.dataset_id]["dataframe"]
+    df = await get_dataset_from_store(options.dataset_id)
+    if df is None:
+        raise HTTPException(status_code=410, detail="Dataset not found. Please re-upload.")
     
     # Apply preprocessing
     processed_df, preprocessing_info = DataProcessor.apply_preprocessing(df, options.dict())
@@ -282,10 +281,9 @@ async def preprocess_dataset(options: PreprocessingOptions):
 @api_router.post("/model/train")
 async def train_model(request: ModelTrainRequest):
     """Train machine learning model"""
-    if request.dataset_id not in datasets_store:
-        raise HTTPException(status_code=404, detail="Dataset not found")
-    
-    df = datasets_store[request.dataset_id]["dataframe"]
+    df = await get_dataset_from_store(request.dataset_id)
+    if df is None:
+        raise HTTPException(status_code=410, detail="Dataset not found. Please re-upload.")
     
     try:
         result = MLTrainer.train_model(
@@ -308,10 +306,9 @@ async def train_model(request: ModelTrainRequest):
 @api_router.post("/model/compare")
 async def compare_models(request: CompareModelsRequest):
     """Compare multiple ML models"""
-    if request.dataset_id not in datasets_store:
-        raise HTTPException(status_code=404, detail="Dataset not found")
-    
-    df = datasets_store[request.dataset_id]["dataframe"]
+    df = await get_dataset_from_store(request.dataset_id)
+    if df is None:
+        raise HTTPException(status_code=410, detail="Dataset not found. Please re-upload.")
     
     try:
         results = MLTrainer.compare_models(
@@ -327,10 +324,9 @@ async def compare_models(request: CompareModelsRequest):
 @api_router.post("/dataset/question")
 async def ask_question(request: QuestionRequest):
     """Ask questions about the dataset using AI"""
-    if request.dataset_id not in datasets_store:
-        raise HTTPException(status_code=404, detail="Dataset not found")
-    
-    df = datasets_store[request.dataset_id]["dataframe"]
+    df = await get_dataset_from_store(request.dataset_id)
+    if df is None:
+        raise HTTPException(status_code=410, detail="Dataset not found. Please re-upload.")
     
     # Create context about the dataset
     context = f"""
@@ -351,10 +347,9 @@ async def ask_question(request: QuestionRequest):
 @api_router.get("/dataset/{dataset_id}/columns-info")
 async def get_columns_info(dataset_id: str):
     """Get information about categorical and numerical columns"""
-    if dataset_id not in datasets_store:
-        raise HTTPException(status_code=404, detail="Dataset not found")
-    
-    df = datasets_store[dataset_id]["dataframe"]
+    df = await get_dataset_from_store(dataset_id)
+    if df is None:
+        raise HTTPException(status_code=410, detail="Dataset not found. Please re-upload.")
     
     categorical_cols = []
     numerical_cols = []
