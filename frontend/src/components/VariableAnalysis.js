@@ -274,15 +274,24 @@ export const VariableAnalysis = ({ datasetId }) => {
           {correlationData.length > 0 && (
             <Card className="p-6 bg-white">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Correlation with Other Variables</h3>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={correlationData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="variable" angle={-45} textAnchor="end" height={100} />
-                  <YAxis domain={[-1, 1]} />
-                  <Tooltip />
-                  <Bar dataKey="correlation" fill="#8b5cf6" />
-                </BarChart>
-              </ResponsiveContainer>
+              <div style={{ width: '100%', height: 300 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={correlationData} margin={{ top: 5, right: 30, left: 20, bottom: 80 }}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis 
+                      dataKey="variable" 
+                      angle={-45} 
+                      textAnchor="end" 
+                      height={100}
+                      interval={0}
+                    />
+                    <YAxis domain={[-1, 1]} label={{ value: 'Correlation', angle: -90, position: 'insideLeft' }} />
+                    <Tooltip />
+                    <Legend />
+                    <Bar dataKey="correlation" fill="#8b5cf6" name="Correlation Coefficient" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </Card>
           )}
 
