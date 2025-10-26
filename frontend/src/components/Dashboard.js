@@ -172,15 +172,24 @@ export const Dashboard = ({ datasetId }) => {
       {missingValuesData.length > 0 && (
         <Card className="p-6 bg-white">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Missing Values by Column</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={missingValuesData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="column" angle={-45} textAnchor="end" height={100} />
-              <YAxis />
-              <Tooltip />
-              <Bar dataKey="missing" fill="#ef4444" />
-            </BarChart>
-          </ResponsiveContainer>
+          <div style={{ width: '100%', height: 300 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={missingValuesData} margin={{ top: 5, right: 30, left: 20, bottom: 80 }}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis 
+                  dataKey="column" 
+                  angle={-45} 
+                  textAnchor="end" 
+                  height={100}
+                  interval={0}
+                />
+                <YAxis />
+                <Tooltip />
+                <Legend />
+                <Bar dataKey="missing" fill="#ef4444" name="Missing Values" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </Card>
       )}
 
